@@ -1,57 +1,157 @@
-# Sample Hardhat 3 Beta Project (`mocha` and `ethers`)
+# D-App Demo
 
-This project showcases a Hardhat 3 Beta project using `mocha` for tests and the `ethers` library for Ethereum interactions.
+- [D-App Demo](#d-app-demo)
+  - [Setup](#setup)
+  - [Compile](#compile)
+  - [Run a Local EVM Node](#run-a-local-evm-node)
+  - [Appendix: How this Project was Setup Initially](#appendix-how-this-project-was-setup-initially)
 
-To learn more about the Hardhat 3 Beta, please visit the [Getting Started guide](https://hardhat.org/docs/getting-started#getting-started-with-hardhat-3). To share your feedback, join our [Hardhat 3 Beta](https://hardhat.org/hardhat3-beta-telegram-group) Telegram group or [open an issue](https://github.com/NomicFoundation/hardhat/issues/new) in our GitHub issue tracker.
+## Setup
 
-## Project Overview
+```sh
+cd $PROJECT_ROOT
+npm i
+```
 
-This example project includes:
+## Compile
 
-- A simple Hardhat configuration file.
-- Foundry-compatible Solidity unit tests.
-- TypeScript integration tests using `mocha` and ethers.js
-- Examples demonstrating how to connect to different types of networks, including locally simulating OP mainnet.
+```sh
+npx hardhat compile
+```
 
-## Usage
+## Run a Local EVM Node
 
-### Running Tests
+```sh
+npx hardhat node
+```
 
-To run all the tests in the project, execute the following command:
+This simulates a blockchain locally and gives you test accounts.
+Keep it running, and open another shell for
+subsequent commands.
 
-```shell
+## Write a Contract
+
+Write the contract code (Solidity)
+under `$PROJECT_ROOT/contracts`.
+
+See [this one](./contracts/HelloWorld.sol)
+or any file under that directory for
+an example of how to do it.
+
+## Deploy the Contract
+
+Create a script under `$PROJECT_ROOT/scripts`,
+akin to [this one](./scripts/deploy-helloworld.ts).
+
+Then, run:
+
+```sh
+npx hardhat run scripts/YOUR_SCRIPT_FILE_NAME.ts --network localhost
+```
+
+Example output:
+
+```
+Compiling your Solidity contracts...
+
+Nothing to compile
+
+HelloWorld deployed to: 0x5FbDB2315678afecb367f032d93F642f64180aa3
+```
+
+## Write Contract Test
+
+Write a test script under `$PROJECT_ROOT/test`,
+akin to [this one](./test/HelloWorld.ts)
+or [this one](./test/Counter.ts).
+
+Then, run:
+
+```sh
 npx hardhat test
 ```
 
-You can also selectively run the Solidity or `mocha` tests:
+Example output:
 
-```shell
-npx hardhat test solidity
-npx hardhat test mocha
+```
+Compiling your Solidity contracts...
+
+Nothing to compile
+
+Running Solidity tests
+
+  contracts/Counter.t.sol:CounterTest
+    ✔ test_InitialValue()
+    ✔ test_IncByZero()
+    ✔ testFuzz_Inc(uint8) (runs: 256)
+
+
+  3 passing
+
+Running Mocha tests
+
+
+  Counter
+    ✔ Should emit the Increment event when calling the inc() function
+    ✔ The sum of the Increment events should match the current value (39ms)
+
+  HelloWorld
+    ✔ Should return the correct message
+
+
+  3 passing (84ms)
 ```
 
-### Make a deployment to Sepolia
+Meanwhile, the contracts' execution will
+manifest in the shell [where you ran the `EVM Node`](#run-a-local-evm-node).
+Example output:
 
-This project includes an example Ignition module to deploy the contract. You can deploy this module to a locally simulated chain or to Sepolia.
 
-To run the deployment to a local chain:
+```
+(...)
 
-```shell
-npx hardhat ignition deploy ignition/modules/Counter.ts
+Account #18: 0x?????? (10000 ETH)
+Private Key: 0x??????
+
+Account #19: 0x?????? (10000 ETH)
+Private Key: 0x??????
+
+WARNING: Funds sent on live network to accounts with publicly known private keys WILL BE LOST.
+
+eth_accounts
+eth_blockNumber
+eth_estimateGas
+eth_getBlockByNumber
+eth_feeHistory
+eth_maxPriorityFeePerGas
+eth_sendTransaction
+  Contract deployment: HelloWorld
+  Contract address:    0x?????
+  Transaction:         0x?????
+  From:                0x?????
+  Value:               0 ETH
+  Gas used:            197635 of 197635
+  Block #1:            0x?????
+
+eth_getTransactionByHash
+eth_getTransactionReceipt
+
+(...)
 ```
 
-To run the deployment to Sepolia, you need an account with funds to send the transaction. The provided Hardhat configuration includes a Configuration Variable called `SEPOLIA_PRIVATE_KEY`, which you can use to set the private key of the account you want to use.
+## Appendix: How this Project was Setup Initially
 
-You can set the `SEPOLIA_PRIVATE_KEY` variable using the `hardhat-keystore` plugin or by setting it as an environment variable.
-
-To set the `SEPOLIA_PRIVATE_KEY` config variable using `hardhat-keystore`:
-
-```shell
-npx hardhat keystore set SEPOLIA_PRIVATE_KEY
+```sh
+mkdir dapp-demo && cd dapp-demo
+npm init -y
+npm i -D hardhat
+npx hardhat --init
 ```
 
-After setting the variable, you can run the deployment with the Sepolia network:
+Choose:
+- Hardhat 3 Beta
+- Path: `.`
+- Type: `Mocha and Ethers.js`
+- Turn into ESM.
 
-```shell
-npx hardhat ignition deploy --network sepolia ignition/modules/Counter.ts
-```
+[Hardhat-generated README](./README-Hardhat.md)
